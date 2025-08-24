@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotação do Dólar</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+    h1 { color: #2c3e50; }
+    table { margin: auto; border-collapse: collapse; width: 50%; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>💲 Cotação do Dólar</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Valor (R$)</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+
+  <script>
+    // "Banco de dados" NoSQL simulado
+    const db = {
+      cotacoes: [
+        { data: "2025-08-20", valor: 5.20 },
+        { data: "2025-08-21", valor: 5.25 },
+        { data: "2025-08-22", valor: 5.18 }
+      ]
+    };
+
+    // Exibir dados no HTML
+    const tabela = document.getElementById("tabela");
+    db.cotacoes.forEach(item => {
+      tabela.innerHTML += `
+        <tr>
+          <td>${item.data}</td>
+          <td>R$ ${item.valor.toFixed(2)}</td>
+        </tr>
+      `;
+    });
+  </script>
+</body>
+</html>
